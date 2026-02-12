@@ -1,59 +1,133 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Task Manager - Laravel Practical Test
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-featured Task Manager application built with Laravel (Backend API) and Plain JavaScript with Bootstrap (Frontend).
 
-## About Laravel
+## Table of Contents
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Backend (Laravel API)
+- RESTful API with JSON responses
+- Complete CRUD operations for tasks
+- Form Request validation with custom rules
+- Status transition control
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Frontend (Plain JS + Bootstrap)
+- Clean, responsive Bootstrap 5 UI
+- Task list with pagination
+- Create/Edit task modals
+- Status update with dropdown
+- Delete functionality with confirmation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+### Backend
+- **Laravel**: 12.51 (Latest LTS)
+- **PHP**: 8.2+
+- **Database**: Mysql 
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Frontend
+- **JavaScript**:  JS (ES6+)
+- **CSS Framework**: Bootstrap 5.3
+- **Icons**: Bootstrap Icons
+- **Template Engine**: Blade
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requirements
 
-## Laravel Sponsors
+- PHP >= 8.2
+- Composer
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installation
 
-### Premium Partners
+### Step 1: Clone the Repository
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone <repository-url>
+cd task-manager
+```
 
-## Contributing
+### Step 2: Install Dependencies
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### Step 3: Environment Configuration
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# Copy the environment file
+cp .env.example .env
 
-## Security Vulnerabilities
+# Generate application key
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Step 4: Database Setup
 
-## License
+The project uses mysql.cupdate your `.env` file:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_manager
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Step 5: Run Migrations
+
+php artisan migrate
+
+### Step 5: Run Seeders
+php artisan db:seed
+
+### Step 7: Start Development Server
+
+```bash
+php artisan serve
+```
+
+The application will be available at: `http://localhost:8000`
+
+### Validation Rules
+
+1. **Title Validation**
+   - Required field
+   - Minimum length: 3 characters
+
+2. **Due Date Validation**
+   - Cannot be in the past
+   - For high priority tasks: Must be within the next 7 days
+
+3. **Status Transitions**
+   - Allowed transitions:
+     - `todo` → `in_progress`
+     - `in_progress` → `done`
+   - Not allowed:
+     - `done` → anything (tasks cannot be reopened)
+     - Any other direct transitions
+
+4. **Default Values**
+   - Status defaults to `todo` if not provided on creation
+
+### UI Components
+
+1. **Task List**
+   - Card-based layout
+   - Priority badges (color-coded)
+   - Status dropdown with validation
+   - Due date formatting (Today, Tomorrow, or date)
+   - Edit and Delete actions
+
+2. **Create Task Modal**
+   - Form validation
+   - Real-time error display
+   - Date picker with minimum date validation
+
+3. **Edit Task Modal**
+   - Pre-filled with existing data
+   - Same validation as create form
+
+4. **Pagination**
+   - Next/Previous buttons
+   - Page number navigation
+   - Disabled state for boundary pages
